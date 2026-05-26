@@ -39,11 +39,9 @@ export class App implements OnInit {
       disabled: !this.configStatus.haConnectionConfigured(),
     },
     {
-      label: 'Power Cost Setup',
-      icon: 'fa-solid fa-dollar-sign',
-      routerLink: '/power-cost-setup',
-      badge: this.configStatus.powerImportCostsConfigured() && this.configStatus.powerExportCostsConfigured() ? '✓' : undefined,
-      badgeStyleClass: 'config-badge-success',
+      label: 'Energy History',
+      icon: 'fa-solid fa-chart-line',
+      routerLink: '/energy-history',
       disabled: !this.configStatus.powerEntitiesConfigured(),
     },
   ]);

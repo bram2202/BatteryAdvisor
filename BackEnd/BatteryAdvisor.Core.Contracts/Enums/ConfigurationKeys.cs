@@ -6,7 +6,5 @@ public enum ConfigurationKeys
     HomeAssistantToken,
     HomeAssistantPowerConsumptionEntities,
     HomeAssistantPowerProductionEntities,
-    HomeAssistantPvEntities,
-    PowerCostImport,
-    PowerCostExport
+    HomeAssistantPvEntities
 }

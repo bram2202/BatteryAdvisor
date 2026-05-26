@@ -10,8 +10,6 @@ export class ConfigurationStatusService {
 
   readonly haConnectionConfigured = signal(false);
   readonly powerEntitiesConfigured = signal(false);
-  readonly powerImportCostsConfigured = signal(false);
-  readonly powerExportCostsConfigured = signal(false);
 
   async refresh(): Promise<void> {
     const configs = await this.apiConfigurationService.getConfigurations();
@@ -19,7 +17,5 @@ export class ConfigurationStatusService {
 
     this.haConnectionConfigured.set(configMap.has(ConfigurationKeyEnum.HomeAssistantUrl));
     this.powerEntitiesConfigured.set(configMap.has(ConfigurationKeyEnum.HomeAssistantPowerConsumptionEntities));
-    this.powerImportCostsConfigured.set(configMap.has(ConfigurationKeyEnum.PowerCostImport));
-    this.powerExportCostsConfigured.set(configMap.has(ConfigurationKeyEnum.PowerCostExport));
   }
 }

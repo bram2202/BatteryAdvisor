@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { Home } from './pages/home/home';
 import { HomeAssistantConnection } from './pages/home-assistant-connection/home-assistant-connection';
 import { PowerEntitySetup } from './pages/power-entity-setup/power-entity-setup';
-import { PowerCostSetup } from './pages/power-cost-setup/power-cost-setup';
+import { EnergyHistorySetup } from './pages/energy-history-setup/energy-history-setup';
 
 export const routes: Routes = [
 	{
@@ -18,7 +18,7 @@ export const routes: Routes = [
 		component: PowerEntitySetup,
 	},
 	{
-		path: 'power-cost-setup',
-		component: PowerCostSetup,
+		path: 'energy-history',
+		component: EnergyHistorySetup,
 	}
 ];

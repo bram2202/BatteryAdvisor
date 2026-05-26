@@ -1,0 +1,56 @@
+<section
+  class="min-h-full p-5 rounded-xl bg-[#f6fffd] border border-[#aee8de] text-[#0a3d4d] shadow-[0_10px_30px_rgba(10,61,77,0.08)]"
+>
+  <h1 class="mt-0 mb-3 text-2xl font-bold text-[#0f6f7a]">Energy History</h1>
+  <p class="mb-4 text-sm text-[#0a3d4d]">
+    Select a start and end month spanning more than 12 months.<br />
+    This data will be used to calculate average kWh values for import, export, and PV production.
+  </p>
+
+  <div class="flex flex-col gap-4 w-1/2">
+    <div class="flex flex-col gap-2">
+      <label for="startDate">Start Month</label>
+      <p-datepicker
+        id="startDate"
+        [ngModel]="startDate()"
+        (ngModelChange)="startDate.set($event)"
+        view="month"
+        dateFormat="mm/yy"
+        [showIcon]="true"
+        placeholder="Select start month"
+        class="w-full"
+      />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="endDate">End Month</label>
+      <p-datepicker
+        id="endDate"
+        [ngModel]="endDate()"
+        (ngModelChange)="endDate.set($event)"
+        view="month"
+        dateFormat="mm/yy"
+        [showIcon]="true"
+        placeholder="Select end month"
+        [minDate]="startDate() ?? undefined"
+        class="w-full"
+      />
+    </div>
+
+    @if (rangeError()) {
+      <span class="text-sm text-red-500">{{ rangeError() }}</span>
+    }
+    @if (isValidRange()) {
+      <span class="text-sm text-green-600">Valid range selected (at least 12 months).</span>
+    }
+  </div>
+
+  <div class="flex justify-end mt-4">
+    <p-button
+      label="Fetch Data"
+      icon="pi pi-download"
+      [disabled]="!isValidRange()"
+      (onClick)="fetchData()"
+    />
+  </div>
+</section>
