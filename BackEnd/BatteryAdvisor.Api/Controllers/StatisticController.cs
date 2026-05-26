@@ -11,7 +11,6 @@ public class StatisticController : ControllerBase
 
     private readonly IWebSocketClient _homeAssistantWebSocketClient;
 
-
     public StatisticController(IWebSocketClient homeAssistantWebSocketClient)
     {
         _homeAssistantWebSocketClient = homeAssistantWebSocketClient;
@@ -35,18 +34,4 @@ public class StatisticController : ControllerBase
 
         return Ok(dto);
     }
-
-    [HttpPost("fetch-energy-history")]
-    public async Task<IActionResult> FetchEnergyHistoryData([FromBody] EnergyHistoryRequestDto request)
-    {
-        return Ok();
-    }
-
-    [HttpGet("has-energy-history")]
-    public async Task<IActionResult> HasEnergyHistoryData()
-    {
-
-        return Ok(true);
-    }
-
 }

@@ -15,7 +15,7 @@ namespace BatteryAdvisor.Core.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.6");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.8");
 
             modelBuilder.Entity("BatteryAdvisor.Core.Models.Database.ConfigurationModel", b =>
                 {
@@ -36,6 +36,36 @@ namespace BatteryAdvisor.Core.Migrations
                         .IsUnique();
 
                     b.ToTable("Configurations");
+                });
+
+            modelBuilder.Entity("BatteryAdvisor.Core.Models.Database.EnergyHistoryModel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("AverageValue")
+                        .HasColumnType("REAL");
+
+                    b.Property<string>("EntityId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EntityType")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EntityId", "EntityType", "Year", "Month")
+                        .IsUnique();
+
+                    b.ToTable("EnergyHistory");
                 });
 #pragma warning restore 612, 618
         }

@@ -6,6 +6,7 @@ namespace BatteryAdvisor.Core.Database;
 public class BatteryAdvisorContext : DbContext
 {
     public DbSet<ConfigurationModel> Configurations { get; set; } = null!;
+    public DbSet<EnergyHistoryModel> EnergyHistory { get; set; } = null!;
 
     public BatteryAdvisorContext(DbContextOptions<BatteryAdvisorContext> options) : base(options)
     {   
@@ -17,6 +18,10 @@ public class BatteryAdvisorContext : DbContext
 
         modelBuilder.Entity<ConfigurationModel>()
             .HasIndex(x => x.Name)
+            .IsUnique();
+
+        modelBuilder.Entity<EnergyHistoryModel>()
+            .HasIndex(x => new { x.EntityId, x.EntityType, x.Year, x.Month })
             .IsUnique();
     }
 }
