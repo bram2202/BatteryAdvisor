@@ -1,7 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ButtonModule } from 'primeng/button';
 import { DatePickerModule } from 'primeng/datepicker';
+import { ApiStatisticService } from '../../../services/api-services/api-statistic-service/api-statistic-service';
+import { PopupService } from '../../../services/popup-service/popup-service';
+import { PopupTypeEnum } from '../../../enums/popup-type-enum';
+import { ConfigurationStatusService } from '../../../services/configuration-status/configuration-status.service';
 
 @Component({
   selector: 'app-energy-history-setup',
@@ -12,6 +16,9 @@ import { DatePickerModule } from 'primeng/datepicker';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EnergyHistorySetup {
+  private readonly apiStatisticService = inject(ApiStatisticService);
+  private readonly popupService = inject(PopupService);
+  private readonly configStatus = inject(ConfigurationStatusService);
   readonly startDate = signal<Date | null>(null);
   readonly endDate = signal<Date | null>(null);
 
@@ -43,7 +50,25 @@ export class EnergyHistorySetup {
   fetchData(): void {
     const start = this.startDate()!;
     const end = this.endDate()!;
-    console.log('Fetching energy history from', start, 'to', end);
-    // TODO: call API to fetch and calculate average kWh import, export and PV values
+
+    this.apiStatisticService
+      .fetchEnergyHistory(start.toISOString(), end.toISOString())
+      .then((data) => {
+        console.log('Fetched energy history data:', data);
+        this.configStatus.energyHistoryFetched.set(true);
+        this.popupService.showToast(
+          PopupTypeEnum.Success,
+          'Fetch Successful',
+          'Energy history data fetched successfully.',
+        );
+      })
+      .catch((error) => {
+        console.error('Error fetching energy history data:', error);
+        this.popupService.showToast(
+          PopupTypeEnum.Error,
+          'Fetch Error',
+          'Error fetching energy history data.',
+        );
+      });
   }
 }

@@ -42,6 +42,8 @@ export class App implements OnInit {
       label: 'Energy History',
       icon: 'fa-solid fa-chart-line',
       routerLink: '/energy-history',
+      badge: this.configStatus.energyHistoryFetched() ? '✓' : undefined,
+      badgeStyleClass: 'config-badge-success',
       disabled: !this.configStatus.powerEntitiesConfigured(),
     },
   ]);
