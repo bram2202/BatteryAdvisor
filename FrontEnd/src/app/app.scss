@@ -72,9 +72,27 @@
 	font-weight: 600;
 }
 
-:host ::ng-deep .left-menu {
+.menu-section {
+	margin-bottom: 1.5rem;
+	padding: 0.75rem;
 	border: 1px solid var(--line);
-	background: rgba(255, 255, 255, 0.55);
+	border-radius: 0.5rem;
+	background: rgba(255, 255, 255, 0.3);
+}
+
+.menu-section-header {
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--sea-700);
+	margin-bottom: 0.5rem;
+	padding: 0 0.5rem;
+}
+
+:host ::ng-deep .left-menu {
+	border: 0;
+	background: transparent;
 }
 
 :host ::ng-deep .left-menu .p-menu-item-link {

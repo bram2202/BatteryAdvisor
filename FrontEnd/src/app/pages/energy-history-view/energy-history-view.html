@@ -1,0 +1,66 @@
+<div class="energy-history-view">
+  <h1>Energy History</h1>
+
+  @if (loading()) {
+    <div class="loading">Loading energy history data...</div>
+  } @else {
+    <div class="year-controls">
+      <p-button 
+        icon="fa-solid fa-chevron-left" 
+        [disabled]="!canGoPrevious()" 
+        (onClick)="previousYear()"
+        [text]="true"
+      />
+      <h2 class="year-display">{{ selectedYear() }}</h2>
+      <p-button 
+        icon="fa-solid fa-chevron-right" 
+        [disabled]="!canGoNext()" 
+        (onClick)="nextYear()"
+        [text]="true"
+      />
+    </div>
+    
+    <div class="chart-container">
+      <p-chart type="bar" [data]="chartData()" [options]="chartOptions()" />
+    </div>
+
+    <div class="table-container">
+      <h2>Detailed Data</h2>
+      <p-table
+        [value]="energyHistory()"
+        [paginator]="true"
+        [rows]="10"
+        [rowsPerPageOptions]="[10, 25, 50]"
+      >
+        <ng-template #header>
+          <tr>
+            <th scope="col" pSortableColumn="year">
+              Year <p-sortIcon field="year" />
+            </th>
+            <th scope="col" pSortableColumn="month">
+              Month <p-sortIcon field="month" />
+            </th>
+            <th scope="col" pSortableColumn="entityType">
+              Type <p-sortIcon field="entityType" />
+            </th>
+            <th scope="col" pSortableColumn="entityId">
+              Entity ID <p-sortIcon field="entityId" />
+            </th>
+            <th scope="col" pSortableColumn="averageValue">
+              Average Value (kWh) <p-sortIcon field="averageValue" />
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template #body let-item>
+          <tr>
+            <td>{{ item.year }}</td>
+            <td>{{ item.month }}</td>
+            <td>{{ getEntityTypeName(item.entityType) }}</td>
+            <td>{{ item.entityId }}</td>
+            <td>{{ item.averageValue | number: '1.2-2' }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  }
+</div>

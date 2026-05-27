@@ -1,6 +1,6 @@
 export enum EnergyEntityTypeEnum {
-  PowerConsumption = 0,
-  PowerProduction = 'PowerProduction',
-  Pv = 'Pv'
+  PowerProduction = 0,
+  PowerConsumption = 1,
+  Pv = 2
 }       
   

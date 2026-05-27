@@ -8,7 +8,17 @@
 
   <div class="shell-body">
     <aside class="left-nav">
-      <p-menu [model]="sideMenuItems()" styleClass="left-menu" />
+      <div class="menu-section">
+        <p-menu [model]="homeMenuItems()" styleClass="left-menu" />
+      </div>
+      <div class="menu-section">
+        <div class="menu-section-header">Configuration</div>
+        <p-menu [model]="configMenuItems()" styleClass="left-menu" />
+      </div>
+      <div class="menu-section">
+        <div class="menu-section-header">Analytics</div>
+        <p-menu [model]="analyticsMenuItems()" styleClass="left-menu" />
+      </div>
     </aside>
 
     <main class="content-area">

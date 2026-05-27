@@ -17,12 +17,15 @@ export class App implements OnInit {
 
   protected readonly configStatus = inject(ConfigurationStatusService);
 
-  protected readonly sideMenuItems = computed<MenuItem[]>(() => [
+  protected readonly homeMenuItems = computed<MenuItem[]>(() => [
     {
       label: 'Home',
       icon: 'fa-solid fa-house',
       routerLink: '/',
     },
+  ]);
+
+  protected readonly configMenuItems = computed<MenuItem[]>(() => [
     {
       label: 'HA Connection',
       icon: 'fa-solid fa-plug',
@@ -39,12 +42,21 @@ export class App implements OnInit {
       disabled: !this.configStatus.haConnectionConfigured(),
     },
     {
-      label: 'Energy History',
+      label: 'Get Energy History',
       icon: 'fa-solid fa-chart-line',
       routerLink: '/energy-history',
       badge: this.configStatus.energyHistoryFetched() ? '✓' : undefined,
       badgeStyleClass: 'config-badge-success',
       disabled: !this.configStatus.powerEntitiesConfigured(),
+    },
+  ]);
+
+  protected readonly analyticsMenuItems = computed<MenuItem[]>(() => [
+    {
+      label: 'Energy History',
+      icon: 'fa-solid fa-chart-column',
+      routerLink: '/energy-history-view',
+      disabled: !this.configStatus.energyHistoryFetched(),
     },
   ]);
 
