@@ -40,6 +40,7 @@ builder.Services.AddSingleton<IWebSocketService, WebSocketService>();
 builder.Services.AddSingleton<IHomeAssistantWebSocketResponseService, HomeAssistantWebSocketResponseService>();
 builder.Services.AddSingleton<IWebSocketAuthenticationService, WebSocketAuthenticationService>();
 builder.Services.AddScoped<IWebSocketClient, WebSocketClient>();
+builder.Services.AddScoped<IEnergyDataService, EnergyDataService>();
 
 // Database
 builder.Services.AddDbContext<BatteryAdvisorContext>(options =>

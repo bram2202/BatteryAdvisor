@@ -3,7 +3,5 @@ export enum ConfigurationKeyEnum {
   HomeAssistantToken = 'HomeAssistantToken',
   HomeAssistantPowerConsumptionEntities = 'HomeAssistantPowerConsumptionEntities',
   HomeAssistantPowerProductionEntities = 'HomeAssistantPowerProductionEntities',
-  HomeAssistantPvEntities = 'HomeAssistantPvEntities',
-  PowerCostImport = 'PowerCostImport',
-  PowerCostExport = 'PowerCostExport',
+  HomeAssistantPvEntities = 'HomeAssistantPvEntities'
 }
