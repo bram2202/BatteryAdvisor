@@ -1,11 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { lastValueFrom } from 'rxjs';
+import { EnergyHistoryDto } from '../../../models/energy-history-dto';
 
 @Injectable({
   providedIn: 'root',
 })
-export class ApiStatisticService {
+export class ApiEnergyHistoryService {
   private readonly httpClient = inject(HttpClient);
 
   /**
@@ -14,9 +15,9 @@ export class ApiStatisticService {
    * @param end The end date of the range.
    * @returns The energy history data from the backend.
    */
-  async fetchEnergyHistory(start: string, end: string): Promise<any> {
+  async fetchEnergyHistory(start: string, end: string): Promise<void> {
     return await lastValueFrom(
-      this.httpClient.post('Statistic/fetch-energy-history', {
+      this.httpClient.post<void>('EnergyHistory/fetch-energy-history', {
         start: start,
         end: end,
       }),
@@ -27,7 +28,7 @@ export class ApiStatisticService {
    * Check if energy history data is available in the backend.
    * @returns A boolean indicating whether energy history data is available.
    */
-  async getHasEnergyHistory(): Promise<boolean> {
-    return await lastValueFrom(this.httpClient.get<boolean>('Statistic/has-energy-history'));
+  async getEnergyHistory(): Promise<EnergyHistoryDto[]> {
+    return await lastValueFrom(this.httpClient.get<EnergyHistoryDto[]>('EnergyHistory'));
   }
 }

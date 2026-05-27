@@ -34,12 +34,12 @@ public class EnergyHistoryController : ControllerBase
     }
 
     [HttpGet()]
-    public async Task<IActionResult> HasEnergyHistoryData()
+    public async Task<IActionResult> GetEnergyHistoryData()
     {
         try
         {
-            var hasData = await _energyDataService.GetEnergyHistoryDataAsync();
-            return Ok(hasData);
+            var data = await _energyDataService.GetEnergyHistoryDataAsync();
+            return Ok(data);
         }
         catch (Exception ex)
         {

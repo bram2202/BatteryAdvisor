@@ -32,29 +32,47 @@ public class EnergyDataService : IEnergyDataService
 
         // Load the power consumption entity IDs from configuration
         var powerConsumptionEntitiesConfig = configurationService.GetConfigurationAsync(ConfigurationKeys.HomeAssistantPowerConsumptionEntities).GetAwaiter().GetResult();
-        _powerConsumptionEntities = powerConsumptionEntitiesConfig?.Value.Split(',').Select(id => id.Trim()).Where(id => !string.IsNullOrEmpty(id)).ToArray();
+        _powerConsumptionEntities = powerConsumptionEntitiesConfig?.Value?.Split(',').Select(id => id.Trim()).Where(id => !string.IsNullOrEmpty(id)).ToArray();
 
         // Load the power production entity IDs from configuration
         var powerProductionEntitiesConfig = configurationService.GetConfigurationAsync(ConfigurationKeys.HomeAssistantPowerProductionEntities).GetAwaiter().GetResult();
-        _powerProductionEntities = powerProductionEntitiesConfig?.Value.Split(',').Select(id => id.Trim()).Where(id => !string.IsNullOrEmpty(id)).ToArray();
+        _powerProductionEntities = powerProductionEntitiesConfig?.Value?.Split(',').Select(id => id.Trim()).Where(id => !string.IsNullOrEmpty(id)).ToArray();
 
         // Load the PV entity IDs from configuration
         var pvEntitiesConfig = configurationService.GetConfigurationAsync(ConfigurationKeys.HomeAssistantPvEntities).GetAwaiter().GetResult();
-        _pvEntities = pvEntitiesConfig?.Value.Split(',').Select(id => id.Trim()).Where(id => !string.IsNullOrEmpty(id)).ToArray();
+        _pvEntities = pvEntitiesConfig?.Value?.Split(',').Select(id => id.Trim()).Where(id => !string.IsNullOrEmpty(id)).ToArray();
     }
 
     public Task<EnergyHistoryModel[]> GetEnergyHistoryDataAsync()
     {
         return _context.EnergyHistory.ToArrayAsync();
     }
-
+    
     public async Task FetchAndStoreEnergyHistoryDataAsync(string start, string end)
     {
+        await ClearDataAsync();
         await FetchAndStoreForEntitiesAsync(_powerConsumptionEntities, EnergyEntityType.PowerConsumption, start, end);
         await FetchAndStoreForEntitiesAsync(_powerProductionEntities, EnergyEntityType.PowerProduction, start, end);
         await FetchAndStoreForEntitiesAsync(_pvEntities, EnergyEntityType.PV, start, end);
     }
 
+    /// <summary>
+    /// Clears all existing energy history data from the database before fetching new data.
+    /// </summary>
+    private async Task ClearDataAsync()
+    {
+        var allData = await _context.EnergyHistory.ToListAsync();
+        _context.EnergyHistory.RemoveRange(allData);
+        await _context.SaveChangesAsync();
+    }
+
+    /// <summary>
+    /// Gets energy history data for the specified entities and stores it in the database.
+    /// </summary>
+    /// <param name="entities">The array of entity IDs to fetch data for.</param>
+    /// <param name="entityType">The type of energy entity.</param>
+    /// <param name="start">The start date of the range.</param>
+    /// <param name="end">The end date of the range.</param>
     private async Task FetchAndStoreForEntitiesAsync(string[]? entities, EnergyEntityType entityType, string start, string end)
     {
         if (entities == null || entities.Length == 0)
