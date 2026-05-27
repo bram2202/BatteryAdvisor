@@ -12,6 +12,7 @@ interface ChartDataPoint {
   powerConsumption: number;
   powerProduction: number;
   pv: number;
+  usedSolar: number;
 }
 
 @Component({
@@ -106,6 +107,7 @@ export class EnergyHistoryView implements OnInit {
       powerConsumption: 0,
       powerProduction: 0,
       pv: 0,
+      usedSolar: 0,
     }));
 
     // Populate with actual data
@@ -127,6 +129,11 @@ export class EnergyHistoryView implements OnInit {
       }
     });
 
+    // Calculate used solar: PV production - total exported (PowerProduction)
+    monthlyData.forEach((point) => {
+      point.usedSolar = point.pv - point.powerProduction;
+    });
+
     // Prepare chart data
     this.chartData.set({
       labels: monthlyData.map((d) => d.date),
@@ -135,19 +142,25 @@ export class EnergyHistoryView implements OnInit {
           label: 'Power Consumption',
           backgroundColor: '#ef4444',
           data: monthlyData.map((d) => d.powerConsumption),
-          stack: 'power',
+          stack: 'energy',
         },
         {
-          label: 'Power Production',
+          label: 'Power Production (Export)',
           backgroundColor: '#22c55e',
-          data: monthlyData.map((d) => -d.powerProduction), // Negative values
-          stack: 'power',
+          data: monthlyData.map((d) => d.powerProduction),
+          stack: 'energy',
         },
         {
-          label: 'PV',
+          label: 'PV Production',
           backgroundColor: '#f59e0b',
           data: monthlyData.map((d) => d.pv),
-          stack: 'pv',
+          stack: 'energy',
+        },
+        {
+          label: 'Used Solar',
+          backgroundColor: '#3b82f6',
+          data: monthlyData.map((d) => d.usedSolar),
+          stack: 'energy',
         },
       ],
     });
